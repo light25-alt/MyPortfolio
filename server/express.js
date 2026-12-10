@@ -23,7 +23,9 @@ app.use(contactRoutes, projectRoutes, qualificationRoutes, userRoutes, authRoute
 // In production serve the built React app from the same server.
 const clientDist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../client/dist')
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist))
+  // Build files have a content hash in their name, so browsers can cache them for a year.
+  app.use('/assets', express.static(path.join(clientDist, 'assets'), { immutable: true, maxAge: '1y' }))
+  app.use(express.static(clientDist, { maxAge: '1h', setHeaders: (res, file) => { if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache') } }))
   app.get(/^\/(?!api|auth).*/, (req, res) => res.sendFile(path.join(clientDist, 'index.html')))
 }
 

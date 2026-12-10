@@ -9,6 +9,7 @@ export default function Home() {
       <h1>Welcome to my portfolio</h1>
       <p className="lead">Hi, I'm {site.name} — {site.title}.</p>
       <blockquote><strong>Mission:</strong> {site.mission}</blockquote>
+      <p>This portfolio is now covered by unit and end-to-end tests, and every update is deployed automatically from GitHub.</p>
       <div className="row center">
         <Link className="btn" to="/about">About me</Link>
         <Link className="btn ghost" to="/projects">See my projects</Link>
