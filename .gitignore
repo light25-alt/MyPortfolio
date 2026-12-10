@@ -2,3 +2,7 @@ node_modules
 .env
 client/dist
 *.zip
+
+client/cypress/videos/
+client/cypress/screenshots/
+client/cypress/downloads/
