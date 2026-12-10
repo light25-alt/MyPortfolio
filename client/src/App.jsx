@@ -1,21 +1,25 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import RequireAdmin from './components/RequireAdmin'
 import Home from './pages/Home'
-import About from './pages/About'
-import Projects from './pages/Projects'
-import Education from './pages/Education'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
-import Signin from './pages/Signin'
-import Signup from './pages/Signup'
-import Admin from './pages/Admin'
+
+// Load these pages only when they are visited, to keep the first download small.
+const About = lazy(() => import('./pages/About'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Education = lazy(() => import('./pages/Education'))
+const Services = lazy(() => import('./pages/Services'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Signin = lazy(() => import('./pages/Signin'))
+const Signup = lazy(() => import('./pages/Signup'))
+const Admin = lazy(() => import('./pages/Admin'))
 
 export default function App() {
   return (
     <>
       <Navbar />
       <main>
+        <Suspense fallback={<p className="notice">Loading…</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -28,6 +32,7 @@ export default function App() {
           <Route path="/admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
           <Route path="*" element={<p className="notice error">Page not found.</p>} />
         </Routes>
+        </Suspense>
       </main>
       <footer>© {new Date().getFullYear()} My Portfolio</footer>
     </>
